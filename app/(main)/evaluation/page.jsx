@@ -12,7 +12,7 @@ export default function EvaluationsPage() {
 
   useEffect(() => {
 
-    fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/evaluation?page=${currentPage}`, {
+    fetch(`https://roleplay-trainer-api.vercel.app/api/v1/evaluation?page=${currentPage}`, {
       headers: { 'token': localStorage.getItem('token') }
     })
     .then(res => res.json())

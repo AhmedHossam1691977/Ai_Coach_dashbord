@@ -14,7 +14,7 @@ export default function UserDetails({ userId }) {
     const fetchDetailedUser = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/user/${userId}`, {
+        const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/user/${userId}`, {
           headers: { 'token': token }
         });
         const data = await response.json();

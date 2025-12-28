@@ -32,7 +32,7 @@ export default function UpdateUser({ user, onClose }) {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/user/${user._id}`, {
+      const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/user/${user._id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

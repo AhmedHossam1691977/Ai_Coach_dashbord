@@ -17,7 +17,7 @@ export default function HistoryDetails({ sessionId }) {
       try {
         setLoading(true);
         const token = localStorage.getItem('token');
-        const res = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/session/${sessionId}`, {
+        const res = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/session/${sessionId}`, {
           headers: { token: `${token}` }
         });
         const result = await res.json();

@@ -11,7 +11,7 @@ export default function EvaluationDetails({ id, onClose }) {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/evaluation/${id}`, {
+      const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/evaluation/${id}`, {
         headers: { 'token': localStorage.getItem('token') }
       });
       if (!response.ok) throw new Error('Failed to fetch details');

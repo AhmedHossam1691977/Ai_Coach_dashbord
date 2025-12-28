@@ -33,7 +33,7 @@ export default function AllUsers({ searchTerm, filters }) {
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
-      const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/user?page=${page}`, {
+      const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/user?page=${page}`, {
         headers: { 'token': token }
       });
       const data = await response.json();
@@ -64,7 +64,7 @@ export default function AllUsers({ searchTerm, filters }) {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/user/${userId}`, {
+      const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/user/${userId}`, {
         method: 'DELETE',
         headers: { 'token': `${token}` }
       });

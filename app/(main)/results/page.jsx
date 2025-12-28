@@ -16,7 +16,7 @@ export default function UserFullAnalytics() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/dashboardAnalytics/getUserAnalytics`, {
+        const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/dashboardAnalytics/getUserAnalytics`, {
           method: 'GET',
           headers: { 'token': localStorage.getItem('token') } // ضيف التوكن هنا
         });

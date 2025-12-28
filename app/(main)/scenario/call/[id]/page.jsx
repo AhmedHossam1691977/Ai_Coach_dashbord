@@ -61,7 +61,7 @@ export default function CallPage() {
       const token = localStorage.getItem('token');
 
       const response = await fetch(
-        "https://final-pro-api-j1v7.onrender.com/sessions/startWebCall",
+        "https://roleplay-trainer-api.vercel.app/sessions/startWebCall",
         {
           method: "POST",
           headers: {

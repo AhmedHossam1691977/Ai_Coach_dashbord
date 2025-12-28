@@ -39,7 +39,7 @@ export default function AllScenario({ searchTerm, filters }) {
       // إضافة رقم الصفحة للـ URL
       params.append('page', page);
 
-      const url = `https://final-pro-api-j1v7.onrender.com/api/v1/scenario?${params.toString()}`;
+      const url = `https://roleplay-trainer-api.vercel.app/api/v1/scenario?${params.toString()}`;
       
       const res = await fetch(url, {
         headers: { 
@@ -104,7 +104,7 @@ export default function AllScenario({ searchTerm, filters }) {
     const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/scenario/${scenarioId}`, {
+      const res = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/scenario/${scenarioId}`, {
         method: 'PATCH', 
         headers: { token: `${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })

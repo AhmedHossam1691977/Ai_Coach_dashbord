@@ -10,7 +10,7 @@ export default function SessionsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`https://final-pro-api-j1v7.onrender.com/api/v1/session?page=${currentPage}`, {
+    fetch(`https://roleplay-trainer-api.vercel.app/api/v1/session?page=${currentPage}`, {
       headers: { 'token': localStorage.getItem('token') }
     })
     .then(res => res.json())

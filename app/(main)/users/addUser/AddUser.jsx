@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2, UserPlus, Mail, Lock, Calendar, Phone, Shield } from 'lucide-react';
 
-const baseUrl = 'https://final-pro-api-j1v7.onrender.com';
+const baseUrl = 'https://roleplay-trainer-api.vercel.app';
 
 
 const addUserSchema = z.object({
