@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import toast, { Toaster } from 'react-hot-toast';
 
-const baseUrl = 'https://roleplay-trainer-api.vercel.app';
+const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 const forgetPasswordSchema = z.object({
   email: z.string().email('Invalid email address'),

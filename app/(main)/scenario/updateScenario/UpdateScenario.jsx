@@ -24,8 +24,9 @@ export default function UpdateScenario({ scenarioId, isOpen, onClose, onUpdateSu
       try {
         setFetching(true);
         const token = localStorage.getItem('token');
+        const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
         const res = await fetch(
-          `https://roleplay-trainer-api.vercel.app/api/v1/scenario/${scenarioId}`,
+          `${API_URL}/api/v1/scenario/${scenarioId}`,
           { headers: { token: `${token}` } }
         );
         const { data } = await res.json();
@@ -59,8 +60,9 @@ export default function UpdateScenario({ scenarioId, isOpen, onClose, onUpdateSu
     try {
       setLoading(true);
       const token = localStorage.getItem('token');
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
       const res = await fetch(
-        `https://roleplay-trainer-api.vercel.app/api/v1/scenario/${scenarioId}`,
+        `${API_URL}/api/v1/scenario/${scenarioId}`,
         {
           method: 'PATCH',
           headers: {

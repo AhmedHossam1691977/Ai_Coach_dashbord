@@ -39,7 +39,8 @@ export default function AllScenario({ searchTerm, filters }) {
       // إضافة رقم الصفحة للـ URL
       params.append('page', page);
 
-      const url = `https://roleplay-trainer-api.vercel.app/api/v1/scenario?${params.toString()}`;
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+      const url = `${API_URL}/api/v1/scenario?${params.toString()}`;
       
       const res = await fetch(url, {
         headers: { 
@@ -56,7 +57,7 @@ export default function AllScenario({ searchTerm, filters }) {
         setTotalPages(data.totalPages);
       }
 
-      if (role !== 'admin') {
+      if (role !== 'admin' && role !== 'super-admin') {
         allScenarios = allScenarios.filter(s => s.status === 'active');
       }
       
@@ -104,7 +105,8 @@ export default function AllScenario({ searchTerm, filters }) {
     const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/scenario/${scenarioId}`, {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+      const res = await fetch(`${API_URL}/api/v1/scenario/${scenarioId}`, {
         method: 'PATCH', 
         headers: { token: `${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
@@ -181,13 +183,13 @@ export default function AllScenario({ searchTerm, filters }) {
                   </div>
                   <div className="px-6 py-4 bg-gray-50/80 border-t border-gray-100 flex gap-2 items-center">
                     <button onClick={() => setSelectedScenario(scenario)} className="p-3 bg-white border border-gray-200 text-gray-500 rounded-2xl hover:bg-blue-50 hover:text-blue-600 transition-all active:scale-90 shadow-sm"><Info size={20} /></button>
-                    {userRole === 'admin' && (
+                    {(userRole === 'admin' || userRole === 'super-admin') && (
                       <>
                         <button onClick={() => { setUpdatingScenarioId(scenario._id); setIsUpdateModalOpen(true); }} className="p-3 bg-white border border-amber-200 text-amber-600 rounded-2xl hover:bg-amber-50 transition-all active:scale-90 shadow-sm"><Edit3 size={20} /></button>
                         <button onClick={() => toggleStatus(scenario._id, scenario.status)} disabled={togglingId === scenario._id} className={`p-3 border rounded-2xl transition-all active:scale-90 shadow-sm ${isActive ? 'bg-emerald-50 border-emerald-200 text-emerald-600' : 'bg-gray-200 border-gray-300 text-gray-600'}`}>{togglingId === scenario._id ? <Loader2 size={20} className="animate-spin" /> : (isActive ? <ToggleRight size={20} /> : <ToggleLeft size={20} />)}</button>
                       </>
                     )}
-                    <button onClick={() => router.push(`/scenario/call/${scenario._id}`)} disabled={!isActive && userRole !== 'admin'} className="flex-1 bg-blue-600 text-white py-4 px-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-100 disabled:bg-gray-400 disabled:shadow-none">Start Training <ArrowRight size={16} /></button>
+                    <button onClick={() => router.push(`/scenario/call/${scenario._id}`)} disabled={!isActive && userRole !== 'admin' && userRole !== 'super-admin'} className="flex-1 bg-blue-600 text-white py-4 px-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-blue-700 transition-all active:scale-95 shadow-lg shadow-blue-100 disabled:bg-gray-400 disabled:shadow-none">Start Training <ArrowRight size={16} /></button>
                   </div>
                 </div>
               );

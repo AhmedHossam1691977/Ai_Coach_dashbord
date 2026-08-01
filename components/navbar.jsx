@@ -1,27 +1,33 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function InnerNavbar({ items, onTabChange, activeTabLabel }) {
 
 
-const [user, setUser] = useState(() => {
+  const [user, setUser] = useState({ userName: '', role: '' });
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('user');
       if (storedUser) {
         try {
-          return JSON.parse(storedUser);
+          setUser(JSON.parse(storedUser));
         } catch (err) {
           console.error('Failed to parse user:', err);
         }
       }
     }
-    return { userName: '', role: '' };
-  });
+  }, []);
 
 
   
   
-    const filteredItems = items.filter(item => !item.role || item.role === user.role);
+    const filteredItems = items.filter(item => {
+      if (!item.role) return true;
+      if (user.role === 'super-admin') return true;
+      if (user.role === 'admin') return true;
+      return item.role === user.role;
+    });
 
 
   return (

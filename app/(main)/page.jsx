@@ -9,7 +9,7 @@ import { TrendingUp, Users, Target, Award } from 'lucide-react';
 export default function Home() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const baseUrl = "https://roleplay-trainer-api.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
   useEffect(() => {
     fetch(`${baseUrl}/api/v1/dashboardAnalytics`, {

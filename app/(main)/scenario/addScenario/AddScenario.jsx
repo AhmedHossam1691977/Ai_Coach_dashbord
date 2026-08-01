@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 
 export default function AddScenario() {
-  const baseUrl = 'https://roleplay-trainer-api.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: null, message: '' }); 
 

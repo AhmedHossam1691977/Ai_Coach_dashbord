@@ -12,7 +12,8 @@ export default function EvaluationsPage() {
 
   useEffect(() => {
 
-    fetch(`https://roleplay-trainer-api.vercel.app/api/v1/evaluation?page=${currentPage}`, {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    fetch(`${API_URL}/api/v1/evaluation?page=${currentPage}`, {
       headers: { 'token': localStorage.getItem('token') }
     })
     .then(res => res.json())

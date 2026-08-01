@@ -4,7 +4,7 @@ import React from 'react';
 import { useForm } from 'react-hook-form';
 import toast, { Toaster } from 'react-hot-toast';
 
-const baseUrl = 'https://roleplay-trainer-api.vercel.app';
+const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 export default function ChangePassword() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();

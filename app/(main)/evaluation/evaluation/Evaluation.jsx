@@ -11,7 +11,8 @@ export default function EvaluationDetails({ id, onClose }) {
     try {
       setLoading(true);
       setError(null);
-      const response = await fetch(`https://roleplay-trainer-api.vercel.app/api/v1/evaluation/${id}`, {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${API_URL}/api/v1/evaluation/${id}`, {
         headers: { 'token': localStorage.getItem('token') }
       });
       if (!response.ok) throw new Error('Failed to fetch details');

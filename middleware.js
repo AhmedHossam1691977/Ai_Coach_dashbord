@@ -50,9 +50,9 @@ export function middleware(request) {
     return NextResponse.redirect(new URL('/', request.url));
   }
 
-  // حماية صفحات الـ admin
+  // حماية صفحات الـ admin والـ super-admin
   if (adminRoutes.some(route => pathname.startsWith(route))) {
-    if (role !== 'admin') {
+    if (role !== 'admin' && role !== 'super-admin') {
       return NextResponse.redirect(new URL('/', request.url));
     }
   }

@@ -8,7 +8,7 @@ import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-const baseUrl = 'https://roleplay-trainer-api.vercel.app';
+const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 const loginSchema = z.object({
   email: z.string().email('Invalid email address'),

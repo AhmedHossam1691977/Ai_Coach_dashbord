@@ -12,7 +12,7 @@ export default function PageHistory() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSession, setSelectedSession] = useState(null);
 
-  const baseUrl = "https://roleplay-trainer-api.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
   useEffect(() => {
     const fetchHistory = async () => {

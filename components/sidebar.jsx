@@ -6,19 +6,20 @@ import { Home, GraduationCap, MessageSquare, BarChart3, Clock, LogOut, Menu, X, 
 export default function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState(() => {
+  const [user, setUser] = useState({ userName: '', role: '' });
+
+  useEffect(() => {
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('user');
       if (storedUser) {
         try {
-          return JSON.parse(storedUser);
+          setUser(JSON.parse(storedUser));
         } catch (err) {
           console.error('Failed to parse user:', err);
         }
       }
     }
-    return { userName: '', role: '' };
-  });
+  }, []);
 
   const menuItems = [
     { icon: Home, label: 'Dashboard', link: '/' },
@@ -31,7 +32,12 @@ export default function Sidebar() {
 
   ];
 
-  const filteredMenuItems = menuItems.filter(item => !item.role || item.role === user.role);
+  const filteredMenuItems = menuItems.filter(item => {
+    if (!item.role) return true;
+    if (user.role === 'super-admin') return true;
+    if (user.role === 'admin') return true;
+    return item.role === user.role;
+  });
 
 const handleLogout = () => {
   

@@ -20,8 +20,8 @@ export default function CallPage() {
 
   // 1. إعداد Vapi عند أول رندر
   useEffect(() => {
-    // استبدل هذا بالمفتاح العام الخاص بك (Public Key)
-    const vapi = new Vapi("f4643b74-cff4-4c12-b214-deb65e2f58c5");
+    const vapiPublicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "694eee68-8e81-4f22-9a0e-a2996ee6a3bd";
+    const vapi = new Vapi(vapiPublicKey);
     vapiRef.current = vapi;
 
     // مستمعي الأحداث (Event Listeners)
@@ -60,8 +60,9 @@ export default function CallPage() {
       setError(null);
       const token = localStorage.getItem('token');
 
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
       const response = await fetch(
-        "https://roleplay-trainer-api.vercel.app/sessions/startWebCall",
+        `${API_URL}/sessions/startWebCall`,
         {
           method: "POST",
           headers: {
